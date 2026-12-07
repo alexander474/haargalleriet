@@ -128,7 +128,7 @@
       font-size: 0.9rem;
       font-weight: 600;
       background: white;
-      color: $color-primary-dark;
+      color: $color-primary-text;
       border: none;
       border-radius: 50px;
       cursor: pointer;
@@ -209,7 +209,7 @@
       }
     }
 
-    h3 {
+    h2 {
       font-size: 1.1rem;
       font-weight: 700;
       color: $color-text;
@@ -230,7 +230,7 @@
         border-color: $color-primary;
 
         .card-link {
-          color: $color-primary-dark;
+          color: $color-text;
         }
       }
     }
@@ -241,7 +241,7 @@
       gap: 0.4rem;
       font-size: 0.85rem;
       font-weight: 500;
-      color: $color-primary;
+      color: $color-primary-text;
       margin-top: 0.75rem;
       transition: color 0.3s;
 

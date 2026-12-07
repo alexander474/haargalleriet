@@ -5,6 +5,10 @@
 $color-primary: #c9a087;
 $color-primary-dark: #a67c5b;
 $color-primary-light: #e5cbb8;
+// Brand color dark enough for small text on white/cream (4.5:1, WCAG AA)
+$color-primary-text: #9b6646;
+// Hover for buttons with the brand color and dark text (keeps 4.5:1)
+$color-primary-hover: #d8b9a2;
 
 $color-accent: #d4a574;
 $color-accent-dark: #b8956a;

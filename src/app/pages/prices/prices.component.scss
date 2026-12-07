@@ -14,7 +14,7 @@
 
   .section-label {
     display: inline-block;
-    color: $color-primary;
+    color: $color-primary-text;
     font-size: 0.85rem;
     font-weight: 600;
     text-transform: uppercase;
@@ -79,7 +79,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    color: $color-primary;
+    color: $color-primary-text;
     font-weight: 600;
     text-decoration: none;
 
