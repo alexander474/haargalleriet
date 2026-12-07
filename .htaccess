@@ -23,3 +23,23 @@ RewriteRule ^(.+?)/?$ $1/index.html [L]
 # Everything else (unknown routes) -> real 404 status, but show the
 # Angular "page not found" view from the client-rendered shell
 ErrorDocument 404 /index.csr.html
+
+# Browser caching
+<IfModule mod_headers.c>
+  # HTML and data files (translations, prices): always revalidate, so
+  # changes show up right away (unchanged files answer with a cheap 304)
+  <FilesMatch "[.](html|json|xml|txt)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+
+  # Images and fonts without a hash in the name: 30 days
+  <FilesMatch "[.](webp|jpe?g|png|svg|ico|woff2?|ttf|eot)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+
+  # Build output with a content hash in the name (main-ABCD1234.js):
+  # the content never changes, so cache for a year
+  <FilesMatch "-[A-Z0-9]{8}[.](js|css|woff2?|ttf|eot|svg)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

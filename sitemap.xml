@@ -1,32 +1,93 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.haargallerietfagernes.no/</loc>
+    <xhtml:link rel="alternate" hreflang="no" href="https://www.haargallerietfagernes.no/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.haargallerietfagernes.no/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.haargallerietfagernes.no/" />
     <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.haargallerietfagernes.no/about</loc>
+    <xhtml:link rel="alternate" hreflang="no" href="https://www.haargallerietfagernes.no/about" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.haargallerietfagernes.no/en/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.haargallerietfagernes.no/about" />
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.haargallerietfagernes.no/services</loc>
+    <xhtml:link rel="alternate" hreflang="no" href="https://www.haargallerietfagernes.no/services" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.haargallerietfagernes.no/en/services" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.haargallerietfagernes.no/services" />
     <lastmod>2026-01-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.haargallerietfagernes.no/prices</loc>
+    <xhtml:link rel="alternate" hreflang="no" href="https://www.haargallerietfagernes.no/prices" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.haargallerietfagernes.no/en/prices" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.haargallerietfagernes.no/prices" />
     <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://www.haargallerietfagernes.no/order</loc>
+    <xhtml:link rel="alternate" hreflang="no" href="https://www.haargallerietfagernes.no/order" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.haargallerietfagernes.no/en/order" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.haargallerietfagernes.no/order" />
     <lastmod>2026-01-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.haargallerietfagernes.no/en</loc>
+    <xhtml:link rel="alternate" hreflang="no" href="https://www.haargallerietfagernes.no/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.haargallerietfagernes.no/en" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.haargallerietfagernes.no/" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://www.haargallerietfagernes.no/en/about</loc>
+    <xhtml:link rel="alternate" hreflang="no" href="https://www.haargallerietfagernes.no/about" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.haargallerietfagernes.no/en/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.haargallerietfagernes.no/about" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.haargallerietfagernes.no/en/services</loc>
+    <xhtml:link rel="alternate" hreflang="no" href="https://www.haargallerietfagernes.no/services" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.haargallerietfagernes.no/en/services" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.haargallerietfagernes.no/services" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.haargallerietfagernes.no/en/prices</loc>
+    <xhtml:link rel="alternate" hreflang="no" href="https://www.haargallerietfagernes.no/prices" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.haargallerietfagernes.no/en/prices" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.haargallerietfagernes.no/prices" />
+    <lastmod>2026-12-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://www.haargallerietfagernes.no/en/order</loc>
+    <xhtml:link rel="alternate" hreflang="no" href="https://www.haargallerietfagernes.no/order" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.haargallerietfagernes.no/en/order" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.haargallerietfagernes.no/order" />
+    <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
