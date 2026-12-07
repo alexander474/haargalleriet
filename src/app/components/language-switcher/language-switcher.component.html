@@ -1,12 +1,17 @@
 <div class="language-switcher">
-  @for (lang of languages; track lang) {
-    <button
-      (click)="switchLanguage(lang.code)"
-      [class.active]="currentLang === lang.code"
-      class="lang-btn"
+  @for (lang of languages; track lang.code) {
+    <a
+      [routerLink]="linkFor(lang.code)"
+      [class.active]="currentLang() === lang.code"
+      [attr.aria-current]="currentLang() === lang.code ? 'true' : null"
+      [attr.hreflang]="lang.code"
+      [attr.lang]="lang.code"
       [title]="lang.name"
+      [attr.aria-label]="lang.name"
+      class="lang-btn"
+      (click)="chosen()"
     >
       {{ lang.flag }}
-    </button>
+    </a>
   }
 </div>

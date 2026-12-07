@@ -1,0 +1,95 @@
+@use "variables" as *;
+
+// A small callout under the language switcher in the header. It overlays
+// the top of the page (never moves the content) and points at the flags,
+// so visitors also learn where to change language.
+$arrow-size: 8px;
+
+.language-suggestion {
+  position: absolute;
+  top: calc(100% + 0.75rem + #{$arrow-size} + 2px);
+  right: 0;
+  z-index: 1001;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: max-content;
+  max-width: calc(100vw - 1.5rem);
+  padding: 0.5rem 0.4rem 0.5rem 1rem;
+  background: #fff;
+  color: $color-text;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.22);
+  font-family: $font-primary;
+  font-size: 0.85rem;
+  line-height: 1.3;
+
+  // Arrow pointing up at the flag of the suggested language. The component
+  // measures the flag and sets --arrow-center (distance from the right edge).
+  &::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    right: calc(var(--arrow-center, 24px) - #{$arrow-size});
+    border: $arrow-size solid transparent;
+    border-bottom-color: #fff;
+  }
+}
+
+.action {
+  flex-shrink: 0;
+  padding: 0.4rem 0.85rem;
+  background: $color-primary;
+  color: $color-text;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    background: $color-primary-light;
+  }
+}
+
+.close {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  color: $color-text;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.06);
+  }
+}
+
+.action:focus-visible,
+.close:focus-visible {
+  outline: 2px solid $color-text;
+  outline-offset: 2px;
+}
+
+// Narrow screens: only the button, so it covers as little as possible
+@media screen and (max-width: 480px) {
+  .language-suggestion {
+    padding: 0.35rem 0.3rem 0.35rem 0.35rem;
+    gap: 0.25rem;
+    border-radius: 999px;
+  }
+
+  .message {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}

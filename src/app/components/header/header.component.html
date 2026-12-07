@@ -1,10 +1,10 @@
 <header class="header-container">
   <div class="header-content">
-    <a routerLink="/">
+    <a [routerLink]="'/' | localize">
       <img
         src="assets/images/logos/Haargalleriet_logo-50h.webp"
         srcset="
-          assets/images/logos/Haargalleriet_logo-50h.webp 1x,
+          assets/images/logos/Haargalleriet_logo-50h.webp  1x,
           assets/images/logos/Haargalleriet_logo-100h.webp 2x,
           assets/images/logos/Haargalleriet_logo-150h.webp 3x
         "
@@ -18,7 +18,7 @@
     <nav class="desktop-menu">
       @for (item of items; track item) {
         <a
-          [routerLink]="item.routerLink"
+          [routerLink]="item.routerLink | localize"
           routerLinkActive="active"
           [routerLinkActiveOptions]="{ exact: item.routerLink === '/' }"
           class="header-link"
@@ -26,7 +26,7 @@
           {{ item.labelKey | translate }}
         </a>
       }
-      <a routerLink="/order" class="cta-button">{{
+      <a [routerLink]="'/order' | localize" class="cta-button">{{
         "NAV.CONTACT" | translate
       }}</a>
       <app-language-switcher></app-language-switcher>
@@ -47,12 +47,16 @@
         <span class="bar"></span>
       </button>
     </div>
+
+    <app-language-suggestion
+      [class.hidden]="showMobileMenu"
+    ></app-language-suggestion>
   </div>
 
   <nav id="mobile-menu" class="mobile-menu" [class.show]="showMobileMenu">
     @for (item of items; track item) {
       <a
-        [routerLink]="item.routerLink"
+        [routerLink]="item.routerLink | localize"
         routerLinkActive="active"
         [routerLinkActiveOptions]="{ exact: item.routerLink === '/' }"
         class="mobile-link"
@@ -61,7 +65,11 @@
         {{ item.labelKey | translate }}
       </a>
     }
-    <a routerLink="/order" class="mobile-cta" (click)="toggleMobileMenu()">
+    <a
+      [routerLink]="'/order' | localize"
+      class="mobile-cta"
+      (click)="toggleMobileMenu()"
+    >
       {{ "NAV.CONTACT" | translate }}
     </a>
   </nav>

@@ -4,10 +4,10 @@
     <h1>{{ "NOTFOUND.TITLE" | translate }}</h1>
     <p>{{ "NOTFOUND.DESC" | translate }}</p>
     <div class="actions">
-      <a routerLink="/" class="btn-primary">
+      <a [routerLink]="'/' | localize" class="btn-primary">
         <i class="pi pi-home"></i> {{ "NOTFOUND.HOME" | translate }}
       </a>
-      <a routerLink="/order" class="btn-secondary">
+      <a [routerLink]="'/order' | localize" class="btn-secondary">
         <i class="pi pi-phone"></i> {{ "NOTFOUND.CONTACT" | translate }}
       </a>
     </div>

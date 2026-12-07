@@ -29,10 +29,10 @@
     <p class="hero-location">Frisørsalong i Valdres</p>
     <p class="hero-subtitle">{{ "HOME.SUBTITLE" | translate }}</p>
     <div class="hero-actions">
-      <a routerLink="/order" class="btn-primary">{{
+      <a [routerLink]="'/order' | localize" class="btn-primary">{{
         "HOME.CTA_BOOK" | translate
       }}</a>
-      <a routerLink="/services" class="btn-outline">{{
+      <a [routerLink]="'/services' | localize" class="btn-outline">{{
         "HOME.CTA_SERVICES" | translate
       }}</a>
     </div>
@@ -65,7 +65,7 @@
       <span class="section-label">{{ "HOME.ABOUT_LABEL" | translate }}</span>
       <h2>{{ "HOME.ABOUT_TITLE" | translate }}</h2>
       <p>{{ "HOME.ABOUT_DESC" | translate }}</p>
-      <a routerLink="/about" class="link-arrow">
+      <a [routerLink]="'/about' | localize" class="link-arrow">
         {{ "HOME.ABOUT_LINK" | translate }} <i class="pi pi-arrow-right"></i>
       </a>
     </div>
@@ -100,7 +100,7 @@
         <p>{{ "HOME.SERVICES_TREATMENT_DESC" | translate }}</p>
       </div>
     </div>
-    <a routerLink="/services" class="btn-outline-dark">{{
+    <a [routerLink]="'/services' | localize" class="btn-outline-dark">{{
       "HOME.SERVICES_LINK" | translate
     }}</a>
   </div>
@@ -112,7 +112,7 @@
       <h2>{{ "HOME.CTA_TITLE" | translate }}</h2>
       <p>{{ "HOME.CTA_DESC" | translate }}</p>
     </div>
-    <a routerLink="/order" class="btn-white">{{
+    <a [routerLink]="'/order' | localize" class="btn-white">{{
       "HOME.CTA_BOOK" | translate
     }}</a>
   </div>

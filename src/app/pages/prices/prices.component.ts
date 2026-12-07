@@ -10,6 +10,7 @@ import { RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { PriceItem } from '../../models/PriceItem.model';
 import { PriceListComponent } from '../../components/price-list/price-list.component';
+import { LocalizePipe } from '../../i18n/localize.pipe';
 
 interface PriceData {
   [category: string]: Array<{
@@ -21,7 +22,7 @@ interface PriceData {
 @Component({
   selector: 'app-prices',
   standalone: true,
-  imports: [PriceListComponent, TranslateModule, RouterLink],
+  imports: [PriceListComponent, TranslateModule, RouterLink, LocalizePipe],
   templateUrl: './prices.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./prices.component.scss'],
@@ -53,7 +54,7 @@ export class PricesComponent implements OnInit, OnDestroy {
   }
 
   loadPriceData(): void {
-    const lang = this.translate.currentLang || 'no';
+    const lang = this.translate.getCurrentLang() || 'no';
     const priceFile = `assets/prices/prices-${lang}.json`;
 
     this.http.get<PriceData>(priceFile).subscribe({

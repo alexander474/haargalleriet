@@ -1,64 +1,50 @@
-import {
-  Component,
-  OnInit,
-  PLATFORM_ID,
-  inject,
-  ChangeDetectionStrategy,
-} from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
-import { TranslateService } from '@ngx-translate/core';
+import { Component, DestroyRef, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
+import { filter } from 'rxjs';
+import { Lang, langFromUrl, localizePath, pagePath } from '../../i18n/language';
+import { dismissLanguageSuggestion } from '../language-suggestion/language-suggestion.component';
 
+/**
+ * Links to the same page in the other language (/about <-> /en/about).
+ * Real links, so search engines can follow them too.
+ */
 @Component({
   selector: 'app-language-switcher',
   standalone: true,
-  imports: [],
+  imports: [RouterLink],
   templateUrl: './language-switcher.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './language-switcher.component.scss',
 })
-export class LanguageSwitcherComponent implements OnInit {
-  currentLang = 'no';
+export class LanguageSwitcherComponent {
+  private readonly router = inject(Router);
 
-  languages = [
+  readonly languages: { code: Lang; name: string; flag: string }[] = [
     { code: 'no', name: 'Norsk', flag: '🇳🇴' },
     { code: 'en', name: 'English', flag: '🇬🇧' },
   ];
 
-  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  readonly url = signal(this.router.url);
 
-  constructor(private translate: TranslateService) {}
-
-  ngOnInit() {
-    // Prerendered HTML is always Norwegian; language detection runs in the browser.
-    if (!this.isBrowser) {
-      this.translate.use('no');
-      return;
-    }
-
-    // Check localStorage for saved language preference
-    const savedLang = localStorage.getItem('language');
-    if (savedLang && ['no', 'en'].includes(savedLang)) {
-      this.currentLang = savedLang;
-      this.translate.use(savedLang);
-    } else {
-      // Detect browser language
-      const browserLang = this.translate.getBrowserLang();
-      this.currentLang = browserLang === 'en' ? 'en' : 'no';
-      this.translate.use(this.currentLang);
-    }
+  constructor() {
+    this.router.events
+      .pipe(
+        filter((e): e is NavigationEnd => e instanceof NavigationEnd),
+        takeUntilDestroyed(inject(DestroyRef)),
+      )
+      .subscribe((e) => this.url.set(e.urlAfterRedirects));
   }
 
-  switchLanguage(langCode: string) {
-    this.currentLang = langCode;
-    this.translate.use(langCode);
-    if (this.isBrowser) {
-      localStorage.setItem('language', langCode);
-    }
+  currentLang(): Lang {
+    return langFromUrl(this.url());
   }
 
-  get currentFlag(): string {
-    return (
-      this.languages.find((l) => l.code === this.currentLang)?.flag || '🇳🇴'
-    );
+  linkFor(lang: Lang): string {
+    return localizePath(pagePath(this.url()), lang);
+  }
+
+  /** The visitor chose a language themselves, so stop suggesting one. */
+  chosen(): void {
+    dismissLanguageSuggestion();
   }
 }

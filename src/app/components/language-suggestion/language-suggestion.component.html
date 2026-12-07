@@ -1,0 +1,28 @@
+@if (suggestion(); as s) {
+  <aside
+    class="language-suggestion"
+    [attr.lang]="s.lang"
+    [attr.aria-label]="s.texts.message"
+    [style.right.px]="position()?.right ?? 0"
+    [style.--arrow-center.px]="position()?.arrow ?? 24"
+    [style.visibility]="position() ? null : 'hidden'"
+    data-nosnippet
+  >
+    <span class="message">{{ s.texts.message }}</span>
+    <a
+      [routerLink]="s.link"
+      [attr.hreflang]="s.lang"
+      class="action"
+      (click)="close()"
+      >{{ s.texts.action }}</a
+    >
+    <button
+      type="button"
+      class="close"
+      [attr.aria-label]="s.texts.close"
+      (click)="close()"
+    >
+      <i class="pi pi-times" aria-hidden="true"></i>
+    </button>
+  </aside>
+}

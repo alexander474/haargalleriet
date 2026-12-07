@@ -15,6 +15,7 @@
 }
 
 .header-content {
+  position: relative;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -229,4 +230,9 @@
   .logo {
     height: 42px;
   }
+}
+
+// Keep the language suggestion out of the way while the mobile menu is open
+app-language-suggestion.hidden {
+  display: none;
 }
