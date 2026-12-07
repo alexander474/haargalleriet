@@ -13,7 +13,7 @@
   box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.03);
 
   .footer-section {
-    h4 {
+    h2 {
       font-size: 0.9rem;
       font-weight: 700;
       margin-bottom: 1rem;
@@ -124,7 +124,7 @@
     text-align: center;
 
     .footer-section {
-      h4::after {
+      h2::after {
         left: 50%;
         transform: translateX(-50%);
       }

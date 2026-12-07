@@ -30,6 +30,9 @@
       <button
         class="mobile-menu-icon"
         [class.open]="showMobileMenu"
+        [attr.aria-label]="'NAV.MENU' | translate"
+        [attr.aria-expanded]="showMobileMenu"
+        aria-controls="mobile-menu"
         (click)="toggleMobileMenu()"
       >
         <span class="bar"></span>
@@ -39,7 +42,7 @@
     </div>
   </div>
 
-  <nav class="mobile-menu" [class.show]="showMobileMenu">
+  <nav id="mobile-menu" class="mobile-menu" [class.show]="showMobileMenu">
     @for (item of items; track item) {
       <a
         [routerLink]="item.routerLink"

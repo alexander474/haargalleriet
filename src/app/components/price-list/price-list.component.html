@@ -6,7 +6,7 @@
   <div class="price-grid">
     @for (group of categoryGroups; track group) {
       <div class="category-section">
-        <h3 class="category-title">{{ group.name }}</h3>
+        <h2 class="category-title">{{ group.name }}</h2>
         <div class="category-items">
           @for (item of group.items; track item) {
             <div class="price-row">
