@@ -1,8 +1,7 @@
 <div class="team-section">
   <div class="team-grid">
-    <app-employee-card
-      *ngFor="let employee of employees"
-      [employee]="employee"
-    />
+    @for (employee of employees; track employee) {
+      <app-employee-card [employee]="employee" />
+    }
   </div>
 </div>

@@ -1,5 +1,4 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { ServiceBoxComponent } from '../../components/service-box/service-box.component';
 
@@ -12,7 +11,7 @@ interface ServiceItem {
 @Component({
   selector: 'app-services',
   standalone: true,
-  imports: [CommonModule, ServiceBoxComponent, TranslateModule],
+  imports: [ServiceBoxComponent, TranslateModule],
   templateUrl: './services.component.html',
   styleUrls: ['./services.component.scss'],
 })

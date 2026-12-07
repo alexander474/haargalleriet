@@ -9,20 +9,19 @@
     </a>
 
     <nav class="desktop-menu">
-      <a
-        *ngFor="let item of items"
-        [routerLink]="item.routerLink"
-        routerLinkActive="active"
-        [routerLinkActiveOptions]="{ exact: item.routerLink === '/' }"
-        class="header-link"
-      >
-        {{ item.labelKey | translate }}
-      </a>
-      <p-button
-        [label]="'NAV.CONTACT' | translate"
-        routerLink="/order"
-        styleClass="custom-button"
-      ></p-button>
+      @for (item of items; track item) {
+        <a
+          [routerLink]="item.routerLink"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: item.routerLink === '/' }"
+          class="header-link"
+        >
+          {{ item.labelKey | translate }}
+        </a>
+      }
+      <a routerLink="/order" class="cta-button">{{
+        "NAV.CONTACT" | translate
+      }}</a>
       <app-language-switcher></app-language-switcher>
     </nav>
 
@@ -41,16 +40,17 @@
   </div>
 
   <nav class="mobile-menu" [class.show]="showMobileMenu">
-    <a
-      *ngFor="let item of items"
-      [routerLink]="item.routerLink"
-      routerLinkActive="active"
-      [routerLinkActiveOptions]="{ exact: item.routerLink === '/' }"
-      class="mobile-link"
-      (click)="toggleMobileMenu()"
-    >
-      {{ item.labelKey | translate }}
-    </a>
+    @for (item of items; track item) {
+      <a
+        [routerLink]="item.routerLink"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: item.routerLink === '/' }"
+        class="mobile-link"
+        (click)="toggleMobileMenu()"
+      >
+        {{ item.labelKey | translate }}
+      </a>
+    }
     <a routerLink="/order" class="mobile-cta" (click)="toggleMobileMenu()">
       {{ "NAV.CONTACT" | translate }}
     </a>

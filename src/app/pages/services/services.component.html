@@ -8,13 +8,14 @@
 
 <section class="services-content">
   <div class="services-grid">
-    <app-service-box
-      *ngFor="let s of services"
-      [nameKey]="s.nameKey"
-      [descKey]="s.descKey"
-      [icon]="s.icon"
-    >
-    </app-service-box>
+    @for (s of services; track s) {
+      <app-service-box
+        [nameKey]="s.nameKey"
+        [descKey]="s.descKey"
+        [icon]="s.icon"
+      >
+      </app-service-box>
+    }
   </div>
 
   <div class="footnote">

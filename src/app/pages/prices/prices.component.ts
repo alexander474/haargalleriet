@@ -5,7 +5,6 @@ import { RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { PriceItem } from '../../models/PriceItem.model';
 import { PriceListComponent } from '../../components/price-list/price-list.component';
-import { ButtonModule } from 'primeng/button';
 
 interface PriceData {
   [category: string]: Array<{
@@ -17,13 +16,7 @@ interface PriceData {
 @Component({
   selector: 'app-prices',
   standalone: true,
-  imports: [
-    HttpClientModule,
-    PriceListComponent,
-    ButtonModule,
-    TranslateModule,
-    RouterLink,
-  ],
+  imports: [HttpClientModule, PriceListComponent, TranslateModule, RouterLink],
   templateUrl: './prices.component.html',
   styleUrls: ['./prices.component.scss'],
 })

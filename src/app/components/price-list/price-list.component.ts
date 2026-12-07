@@ -1,8 +1,6 @@
 import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { TranslateModule } from '@ngx-translate/core';
 import { PriceItem } from '../../models/PriceItem.model';
-import { ButtonModule } from 'primeng/button';
 
 interface CategoryGroup {
   name: string;
@@ -12,7 +10,7 @@ interface CategoryGroup {
 @Component({
   selector: 'app-price-list',
   standalone: true,
-  imports: [CommonModule, ButtonModule, TranslateModule],
+  imports: [TranslateModule],
   templateUrl: './price-list.component.html',
   styleUrls: ['./price-list.component.scss'],
 })

@@ -1,11 +1,10 @@
 import { Component, Input } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { Employee } from '../../models/Employee.model';
 
 @Component({
   selector: 'app-employee-card',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './employee-card.component.html',
   styleUrls: ['./employee-card.component.scss'],
 })

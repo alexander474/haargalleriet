@@ -18,15 +18,16 @@
         <a [href]="emailUrl" class="btn-secondary">
           <i class="pi pi-envelope"></i> {{ "ORDER.SEND_EMAIL" | translate }}
         </a>
-        <a
-          [href]="company.facebook"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-secondary"
-          *ngIf="company.facebook"
-        >
-          <i class="pi pi-facebook"></i> Facebook
-        </a>
+        @if (company.facebook) {
+          <a
+            [href]="company.facebook"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary"
+          >
+            <i class="pi pi-facebook"></i> Facebook
+          </a>
+        }
       </div>
 
       <p class="disclaimer">
