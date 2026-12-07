@@ -1,23 +1,17 @@
-// filepath: c:\Users\breale\source\repos\haargalleriet\src\app\app.config.ts
-import { ApplicationConfig, importProvidersFrom } from '@angular/core';
+import { ApplicationConfig, provideZoneChangeDetection } from '@angular/core';
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
-import { provideAnimationsAsync } from '@angular/platform-browser/animations/async';
 import { provideHttpClient, withFetch } from '@angular/common/http';
 import {
   provideClientHydration,
   withEventReplay,
 } from '@angular/platform-browser';
-import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
-import {
-  TranslateHttpLoader,
-  provideTranslateHttpLoader,
-} from '@ngx-translate/http-loader';
-import { providePrimeNG } from 'primeng/config';
+import { provideTranslateService } from '@ngx-translate/core';
+import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { appRoutes } from './app.routes';
-import { MyPreset } from './mypreset';
 
 export const appConfig: ApplicationConfig = {
   providers: [
+    provideZoneChangeDetection(),
     provideRouter(
       appRoutes,
       withInMemoryScrolling({
@@ -27,27 +21,12 @@ export const appConfig: ApplicationConfig = {
     ),
     provideHttpClient(withFetch()),
     provideClientHydration(withEventReplay()),
-    provideTranslateHttpLoader({
-      prefix: './assets/i18n/',
-      suffix: '.json',
-    }),
-    importProvidersFrom(
-      TranslateModule.forRoot({
-        defaultLanguage: 'no',
-        loader: {
-          provide: TranslateLoader,
-          useClass: TranslateHttpLoader,
-        },
+    provideTranslateService({
+      fallbackLang: 'no',
+      loader: provideTranslateHttpLoader({
+        prefix: './assets/i18n/',
+        suffix: '.json',
       }),
-    ),
-    provideAnimationsAsync(),
-    providePrimeNG({
-      theme: {
-        preset: MyPreset,
-        options: {
-          darkModeSelector: false,
-        },
-      },
     }),
   ],
 };
