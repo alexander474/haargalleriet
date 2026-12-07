@@ -19,8 +19,8 @@
     "@angular/forms": "^19.2.25",
     "@angular/platform-browser": "^19.2.25",
     "@angular/platform-browser-dynamic": "^19.2.25",
-    "@angular/router": "^19.2.25",
     "@angular/platform-server": "^19.2.25",
+    "@angular/router": "^19.2.25",
     "@angular/ssr": "^19.2.27",
     "@ngx-translate/core": "^17.0.0",
     "@ngx-translate/http-loader": "^17.0.0",
@@ -29,7 +29,6 @@
     "primeng": "^19.0.9",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
-    "xlsx": "^0.18.5",
     "zone.js": "~0.15.0"
   },
   "devDependencies": {
