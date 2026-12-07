@@ -4,7 +4,7 @@ import {
   OnDestroy,
   ChangeDetectionStrategy,
 } from '@angular/core';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
@@ -21,7 +21,7 @@ interface PriceData {
 @Component({
   selector: 'app-prices',
   standalone: true,
-  imports: [HttpClientModule, PriceListComponent, TranslateModule, RouterLink],
+  imports: [PriceListComponent, TranslateModule, RouterLink],
   templateUrl: './prices.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./prices.component.scss'],
@@ -56,8 +56,8 @@ export class PricesComponent implements OnInit, OnDestroy {
     const lang = this.translate.currentLang || 'no';
     const priceFile = `assets/prices/prices-${lang}.json`;
 
-    this.http.get<PriceData>(priceFile).subscribe(
-      (data: PriceData) => {
+    this.http.get<PriceData>(priceFile).subscribe({
+      next: (data: PriceData) => {
         const priceItems: PriceItem[] = [];
 
         Object.keys(data).forEach((category: string) => {
@@ -72,9 +72,9 @@ export class PricesComponent implements OnInit, OnDestroy {
 
         this.priceItems = priceItems;
       },
-      (error) => {
+      error: (error) => {
         console.error('Error loading price list', error);
       },
-    );
+    });
   }
 }
