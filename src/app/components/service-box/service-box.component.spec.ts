@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { testProviders } from '../../../testing/test-providers';
 
 import { ServiceBoxComponent } from './service-box.component';
 
@@ -8,9 +9,9 @@ describe('ServiceBoxComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ServiceBoxComponent]
-    })
-    .compileComponents();
+      imports: [ServiceBoxComponent],
+      providers: testProviders,
+    }).compileComponents();
 
     fixture = TestBed.createComponent(ServiceBoxComponent);
     component = fixture.componentInstance;

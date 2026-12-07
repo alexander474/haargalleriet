@@ -1,6 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { testProviders } from '../../../testing/test-providers';
 
 import { EmployeeCardComponent } from './employee-card.component';
+import { EMPLOYEES } from '../../models/Employee.model';
 
 describe('EmployeeCardComponent', () => {
   let component: EmployeeCardComponent;
@@ -8,12 +10,13 @@ describe('EmployeeCardComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [EmployeeCardComponent]
-    })
-    .compileComponents();
+      imports: [EmployeeCardComponent],
+      providers: testProviders,
+    }).compileComponents();
 
     fixture = TestBed.createComponent(EmployeeCardComponent);
     component = fixture.componentInstance;
+    fixture.componentRef.setInput('employee', EMPLOYEES[0]);
     fixture.detectChanges();
   });
 
