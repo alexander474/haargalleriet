@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { companyInfo } from '../../models/CompanyInfo.model';
 
@@ -7,6 +7,7 @@ import { companyInfo } from '../../models/CompanyInfo.model';
   standalone: true,
   imports: [TranslateModule],
   templateUrl: './order.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./order.component.scss'],
 })
 export class OrderComponent {

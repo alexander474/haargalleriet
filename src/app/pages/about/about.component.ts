@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { TeamSectionComponent } from '../../components/team-section/team-section.component';
 import { Employee, EMPLOYEES } from '../../models/Employee.model';
@@ -9,6 +9,7 @@ import { companyInfo } from '../../models/CompanyInfo.model';
   standalone: true,
   imports: [TranslateModule, TeamSectionComponent],
   templateUrl: './about.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./about.component.scss'],
 })
 export class AboutComponent implements OnInit {

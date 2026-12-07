@@ -1,4 +1,9 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import {
+  Component,
+  OnInit,
+  OnDestroy,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { RouterLink } from '@angular/router';
@@ -18,6 +23,7 @@ interface PriceData {
   standalone: true,
   imports: [HttpClientModule, PriceListComponent, TranslateModule, RouterLink],
   templateUrl: './prices.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./prices.component.scss'],
 })
 export class PricesComponent implements OnInit, OnDestroy {

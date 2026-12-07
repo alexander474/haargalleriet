@@ -1,4 +1,10 @@
-import { Component, DestroyRef, inject, DOCUMENT } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  inject,
+  DOCUMENT,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { Meta } from '@angular/platform-browser';
@@ -14,6 +20,7 @@ const SITE_URL = 'https://www.haargallerietfagernes.no';
   standalone: true,
   imports: [RouterOutlet, HeaderComponent, FooterComponent],
   templateUrl: './app.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['app.component.scss'],
 })
 export class AppComponent {

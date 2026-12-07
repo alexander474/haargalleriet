@@ -1,4 +1,10 @@
-import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
+import {
+  Component,
+  Input,
+  OnChanges,
+  SimpleChanges,
+  ChangeDetectionStrategy,
+} from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { PriceItem } from '../../models/PriceItem.model';
 
@@ -12,6 +18,7 @@ interface CategoryGroup {
   standalone: true,
   imports: [TranslateModule],
   templateUrl: './price-list.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./price-list.component.scss'],
 })
 export class PriceListComponent implements OnChanges {

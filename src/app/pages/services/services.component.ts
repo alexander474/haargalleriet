@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TranslateModule } from '@ngx-translate/core';
 import { ServiceBoxComponent } from '../../components/service-box/service-box.component';
 
@@ -13,6 +13,7 @@ interface ServiceItem {
   standalone: true,
   imports: [ServiceBoxComponent, TranslateModule],
   templateUrl: './services.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./services.component.scss'],
 })
 export class ServicesComponent {
