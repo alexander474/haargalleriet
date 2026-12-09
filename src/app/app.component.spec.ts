@@ -34,6 +34,14 @@ describe('AppComponent', () => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
+  it('wraps the page content in a main landmark', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const main: HTMLElement | null =
+      fixture.nativeElement.querySelector('main');
+    expect(main?.querySelector('router-outlet')).toBeTruthy();
+  });
+
   it('points canonical and og:url at the current page', async () => {
     TestBed.createComponent(AppComponent);
     const router = TestBed.inject(Router);
